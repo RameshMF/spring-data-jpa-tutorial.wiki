@@ -268,7 +268,31 @@ public interface CustomerRepository extends CrudRepository<Customer, Long> {
     long countByLastname(String lastname);
 }
 ```
-3. Inject the repository interface to another component and use the implementation that is provided automatically by Spring.
+3. Set up Spring to create proxy instances for those interfaces, either with JavaConfig or with XML configuration.
+
+To use Java configuration, create a class similar to the following:
+```java
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+
+@EnableJpaRepositories
+public class Config {}
+```
+To use XML configuration, define a bean similar to the following:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+   xsi:schemaLocation="http://www.springframework.org/schema/beans
+     http://www.springframework.org/schema/beans/spring-beans.xsd
+     http://www.springframework.org/schema/data/jpa
+     http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
+
+   <jpa:repositories base-package="com.acme.repositories"/>
+
+</beans>
+``` 
+4. Inject the repository interface to another component and use the implementation that is provided automatically by Spring.
 ```java
 @Service
 public class CustomerServiceImpl implements CustomerService {
