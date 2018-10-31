@@ -3,7 +3,7 @@ In this article,  We will learn to create database queries by using named querie
 ## Creating Named Queries
 We can specify named queries with Spring Data JPA by using a properties file, annotations, or the orm.xml file. In this article, we will focus on creating named queries using @NamedQuery and @NamedQueries annotations.
 
-Let's create a Spring Boot application to quickly bootstrap and we will use h2 in-memory database to quickly setup database.
+Let's develop a complete example to demonstrates usage of @NamedQuery and @NamedQueries using Spring Boot application which quickly bootstraps with autoconfiguration.
 
 ## Tools and Technologies Used
 * Spring Boot - 2.0.6.RELEASE
