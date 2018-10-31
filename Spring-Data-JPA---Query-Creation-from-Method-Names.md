@@ -96,6 +96,7 @@ public class User {
 
 import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -114,47 +115,46 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	Optional<User> findByLastnameOrFirstname(String firstname, String lastname);
 
-	Optional<User> findByStartDateBetween(Date date1, Date date2);
+	List<User> findByStartDateBetween(Date date1, Date date2);
 
-	Optional<User> findByAgeLessThan(int age);
+	List<User> findByAgeLessThan(int age);
 
-	Optional<User> findByAgeLessThanEqual(int age);
+	List<User> findByAgeLessThanEqual(int age);
 
-	Optional<User> findByAgeGreaterThan(int age);
+	List<User> findByAgeGreaterThan(int age);
 
-	Optional<User> findByAgeGreaterThanEqual(int age);
+	List<User> findByAgeGreaterThanEqual(int age);
 
-	Optional<User> findByStartDateAfter(Date date);
+	List<User> findByStartDateAfter(Date date);
 
-	Optional<User> findByStartDateBefore(Date date);
+	List<User> findByStartDateBefore(Date date);
 
-	Optional<User> findByAgeIsNull();
+	List<User> findByAgeIsNull();
 
-	Optional<User> findByFirstnameLike(String firstname);
+	List<User> findByFirstnameLike(String firstname);
 
-	Optional<User> findByFirstnameNotLike(String firstname);
+	List<User> findByFirstnameNotLike(String firstname);
 
 	Optional<User> findByFirstnameStartingWith(String firstname);
 
-	Optional<User> findByFirstnameEndingWith(String firstname);
+	List<User> findByFirstnameEndingWith(String firstname);
 
-	Optional<User> findByFirstnameContaining(String firstname);
+	List<User> findByFirstnameContaining(String firstname);
 
 	Optional<User> findByAgeOrderByLastnameDesc(int age);
 
-	Optional<User> findByLastnameNot(String lastname);
+	List<User> findByLastnameNot(String lastname);
 
-	Optional<User> findByAgeIn(Collection<Integer> ages);
+	List<User> findByAgeIn(Collection<Integer> ages);
 
-	Optional<User> findByAgeNotIn(Collection<Integer> ages);
+	List<User> findByAgeNotIn(Collection<Integer> ages);
 
-	Optional<User> findByActiveTrue(String firstname);
+	List<User> findByActiveTrue();
 
-	Optional<User> findByActiveFalse(String firstname);
+	List<User> findByActiveFalse();
 
-	Optional<User> findByFirstnameIgnoreCase(String firstname);
+	List<User> findByFirstnameIgnoreCase(String firstname);
 }
-
 ```
 ## Rules for Creating Query Methods 
 The query generation from the method name is a query generation strategy where the invoked query is derived from the name of the query method.
