@@ -279,8 +279,10 @@ public interface UserRepository extends JpaRepository < User, Long > {
     List < User > findByFirstnameEndsWith(String firstname);
 }
 ```
+
 Let's create a SQL query with the @Query annotation:
-``java
+
+```java
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
