@@ -16,7 +16,7 @@ We can configure the invoked database query by annotating the query method with 
 
 Let’s find out how we can create both JPQL and SQL queries with the @Query annotation.
 
-## Creating JPQL Queries
+### Creating JPQL Queries
 We can create a JPQL query with the @Query annotation by following these steps:
 
 1. Add a query method to our repository interface.
@@ -43,7 +43,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 }
 ```
 In the preceding example, the LIKE delimiter character (%) is recognized, and the query is transformed into a valid JPQL query (removing the %). Upon query execution, the parameter passed to the method call gets augmented with the previously recognized LIKE pattern.
-## Creating SQL Queries
+### Creating SQL Queries
 
 The @Query annotation allows for running native queries by setting the nativeQuery flag to true.
 
@@ -78,7 +78,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	User findByEmailAddress(String emailAddress);
 }
 ```
-## When Should We Use the @Query Annotation?
+### When Should We Use the @Query Annotation?
 
 The @Query annotation has the following benefits:
 
