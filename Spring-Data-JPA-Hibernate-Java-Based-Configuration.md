@@ -9,7 +9,7 @@ We can create the configuration class, which configures the persistence layer of
 1. Configure the transaction manager bean.
 1. Enable annotation-driven transaction management.
 1. Configure Spring Data JPA.
-
+1. Read property file using @PropertySource Annotation
 But before we can get started, we have to create the configuration class that configures the persistence layer of our application. The source code of the PersistenceJPAConfig class looks as follows:
 ```java
 @Configuration
@@ -20,7 +20,7 @@ public class PersistenceJPAConfig {
 - @Configuration tags the class as a source of bean definitions for the application context.
 - @ComponentScan tells Spring to look for other components, configurations, and services in the hello package, allowing it to find the controllers.
 
-### Creating the Properties File - database.properties
+### 1. Creating the Properties File - database.properties
 ```properties
 # jdbc.X
 jdbc.driverClassName=com.mysql.jdbc.Driver
@@ -35,7 +35,7 @@ hibernate.hbm2ddl.auto=create-drop
 hibernate.cache.use_second_level_cache=false
 hibernate.cache.use_query_cache=false
 ```
-### Configuring the Datasource Bean
+### 2. Configuring the Datasource Bean
 We can configure the datasource bean by following these steps:
 
 * Ensure that the close() method of the created DataSource object is invoked when the application context is closed.
@@ -54,7 +54,7 @@ public DataSource dataSource() {
 ```
 Note that in this sample code we are using DriverManagerDataSource datasource which is simple implementation of the standard JDBC javax.sql.DataSource interface, configuring the plain old JDBC java.sql.DriverManager via bean properties, and returning a new java.sql.Connection from every getConnection call. 
 
-### Configuring the Entity Manager Factory Bean
+### 3. Configuring the Entity Manager Factory Bean
 We can configure the entity manager factory bean by following these steps:
 
 1. Create a new LocalContainerEntityManagerFactoryBean object. We need to create this object because it creates the JPA EntityManagerFactory.
@@ -130,7 +130,7 @@ The method that configures the entity manager factory bean looks as follows:
         return dataSource;
     }
 ```
-## Configuring the Transaction Manager Bean
+### 4. Configuring the Transaction Manager Bean
 Because we are using JPA, we have to create a transaction manager bean that integrates the JPA provider with the Spring transaction mechanism. We can do this by using the JpaTransactionManager class as the transaction manager of our application.
 
 We can configure the transaction manager bean by following these steps:
@@ -153,7 +153,7 @@ The method that configures the transaction manager bean looks as follows:
         return transactionManager;
     }
 ```
-## Enabling Annotation-Driven Transaction Management
+### 5. Enabling Annotation-Driven Transaction Management
 We can enable annotation-driven transaction management by annotating the PersistenceJPAConfig class with the @EnableTransactionManagement annotation. The relevant part of the PersistenceJPAConfig class looks as follows:
 ```java
 @Configuration
@@ -162,7 +162,7 @@ We can enable annotation-driven transaction management by annotating the Persist
 public class PersistenceJPAConfig {
 }
 ```
-## Configuring Spring Data JPA
+### 6. Configuring Spring Data JPA
 We can configure Spring Data JPA by following these steps:
 
 Enable Spring Data JPA by annotating the PersistenceContext class with the @EnableJpaRepositories annotation and alsocConfigure the base packages that are scanned when Spring Data JPA creates implementations for our repository interfaces.
@@ -176,7 +176,7 @@ The relevant part of the PersistenceJPAConfig class looks as follows:
 public class PersistenceJPAConfig {
 }
 ```
-## Read property file using @PropertySource Annotation
+### 7. Read property file using @PropertySource Annotation
 We have created the database.properties file in step 1, that contains the properties used by our application context configuration class. Now we read these properties using @PropertySource annotation and configure in respective beans.
 ```java
 @Configuration
